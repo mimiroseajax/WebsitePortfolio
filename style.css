@@ -1,19 +1,20 @@
 body{
-    background-image: url("https://media.discordapp.net/attachments/916615538707427358/1523369377389609113/YAYYY.png?ex=6af2a18a&is=6af1500a&hm=db8eaa44e8665d5fdafa8703cffe5bf897ab9659654b049b5f08d89da554adf8&=&format=webp&quality=lossless&width=576&height=1024");
-    background-color: #29e574;
+    background-image: url("https://cdn.discordapp.com/attachments/916615538707427358/1569318930311413770/vackgroound.png?ex=6af305a5&is=6af1b425&hm=7137438a8b14bee2a75cf27ab7efc4ac4002a0d9437a58ecb7f60e1b4462f5ad");
+    background-color: #017c32;
+    background-size: cover;
+    background-position: center;
     color: #cf0a0a;
     font-family: Arial, sans-serif;
     text-align: center;
-    padding: 50px;
     scroll-behavior: smooth;
 }
 
 h1{
-    color: #e82828;
-    background: white;
+    color: #ff0000;
+    background: rgb(249, 255, 180);
     padding: 20px;
-    border-radius: 20px;
-    box-shadow: 0px 6px 12px rgba(240, 252, 0, 0.1);
+    border-radius: 10px;
+    box-shadow: 0px 6px 12px rgba(239, 252, 0, 0.218);
 }
 
 p{
