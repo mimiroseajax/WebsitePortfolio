@@ -1,19 +1,83 @@
-header {
-    /* image from https://www.vecteezy.com/photo/31087428-blue-water-surface-background */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: rgb(123, 152, 208);
-    background-image: url(../images/water.jpg);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    padding-bottom: 0px;
-    padding-top: 10px;
+html.general {
+background-image: url('https://www.fillster.com/images/backgrounds/798t.jpg');
+  background-color: #7c0101;
+  background-repeat: repeat;
+  overflow-x:hidden;
+  scroll-behavior: smooth;
 }
 
-body{
+h1, h2, h3, h4, h5 {
+  z-index:999;
+  position: relative;
+}
+
+h1, h2, h3, h4 { margin:2% 0; }
+h1 { font-size:clamp(33px, 6.3vw, 67px);}
+h2 { font-size:clamp(29px, 5.3vw, 52px);}
+h3 { font-size:clamp(24px, 4.3vw, 40px);}
+h4 { font-size:clamp(17px, 3.3vw, 29px);}
+
+h5 {
+  font-size:clamp(15px, 2.7vw, 18px);
+  line-height:clamp( 20px, 3.3vw, 25px);
+  margin:0.23vw;
+}
+p, a, li {
+  font-size:clamp(13px, 2.23vw, 16px);
+  line-height:clamp(17px, 3.12vw, 27px);
+}
+a { 
+  color: #e5e24f;
+  font-weight:bold;
+}
+a:hover { 
+  color:crimson;
+  transition:0.7s; 
+} 
+a.alt { 
+color:black;
+font-weight:unset;
+}
+a.alt:hover { color:#4f5ae5; }
+i { margin-right: 2px; }
+
+.general summary {
+  color: #cc3333;
+  background-color:#f9ffb4;
+}
+
+.general main {
+  background-color:#f9ffb4;
+  padding-bottom: clamp(1px, 27vw, 270px);
+  border-radius: 0 0 1vw 1vw;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.animate-uptop-fade, hr, details { 
+  transition-delay: 1s;
+  transition-duration:3s;
+  opacity: 0; 
+}
+
+#effect, #effect2 {
+  width: 100vw;
+  background-color: black;
+  height: 100vh;
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  animation-name: rip-effect;
+  animation-duration: 2s;
+  animation-play-state: paused;
+  display:none;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+}
+
+/*body{
     background-image: url("https://www.fillster.com/images/backgrounds/798t.jpg");
     background-color: #7c0101;
     background-repeat: repeat;
@@ -32,4 +96,4 @@ h1{
 p{
     font-size: 18px;
     line-height: 1.5;
-}
+}*/

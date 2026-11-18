@@ -1,14 +1,32 @@
 <!DOCTYPE html>
-<html lang=“en”>
+<html class="general">
     <head>
         <meta charset="“UTF-8”">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Rose's Garden</title>
         <link rel="stylesheet" href="style.css">
+        <style>
+            html.general, .general body { overflow-y: auto; }
+            .general main {
+                background-color:#f9ffb4;
+                padding-bottom: clamp(1px, 27vw, 270px);
+                border-radius: 0 0 1vw 1vw;
+            }
+            .general .solidbg {
+                position: absolute;
+                top: -8px;
+                height: 25vh;
+            }
+        </style>
     </head>
     
     <body>
-        <h1>Welcome to Rose's Garden!</h1>
-        <p>Please don't step on the grass!</p>
+        <div id="effect"></div>
+        <main>
+            <br>
+            <div class="animate-uptop-fade animate">
+                <h1>Welcome to Rose's Garden!</h1>
+            </div>
+        </main>
     </body>
 </html>
