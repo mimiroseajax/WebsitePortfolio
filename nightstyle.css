@@ -1,0 +1,95 @@
+html.nightgeneral {
+background-image: url('assets/background-image.jpg');
+  background-color: #0f014f;
+  background-repeat: repeat;
+  overflow-x:hidden;
+  scroll-behavior: smooth;
+}
+
+.nightgeneral summary {
+  color: #3345cc;
+  background-color:#b4faff;
+}
+
+.nightgeneral main, .nightgeneral .solidbg {
+  margin:0 auto 0 auto;
+  width: 82.23vw;
+  max-width:800px;
+  position:relative;
+  animation-name: wipe;
+  animation-duration: 1.5s;
+  animation-fill-mode: forwards;
+}
+
+.nightgeneral main { 
+  text-align:center;
+  position:relative;
+  z-index:2;
+  padding-bottom:2.23vw;
+}
+
+.animate-uptop-fade, hr, details { 
+  transition-delay: 1s;
+  transition-duration:3s;
+  opacity: 0; 
+}
+
+.dis-block {
+  display: block;
+}
+
+.hundo {  
+  width: 100%;
+}
+
+.right {
+  text-align: right;
+}
+
+.nightgeneral .nightentryillustration {
+  max-width: 90%;
+}
+
+@media (max-width: 1900px) {
+  .nightentryillustration {
+    background-image: url(assets/waving-hello.png);
+  }
+}
+
+.nightentryillustration {
+  height: 63.57vw;
+  max-height: 618px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+#effect, #effect2 {
+  width: 100vw;
+  background-color: black;
+  height: 100vh;
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  animation-name: rip-effect;
+  animation-duration: 2s;
+  animation-play-state: paused;
+  display:none;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+}
+
+@keyframes wipe {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%); }
+  to { clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%); }
+}
+
+@keyframes wipe-top {
+  from { clip-path: polygon(0 0, 100% 0, 100% 10%, 0 10%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity:1; }
+}
