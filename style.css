@@ -1,5 +1,5 @@
 html.general {
-background-image: url('https://www.fillster.com/images/backgrounds/798t.jpg');
+background-image: url('assets/background-image.jpg');
   background-color: #7c0101;
   background-repeat: repeat;
   overflow-x:hidden;
@@ -34,13 +34,25 @@ background-image: url('https://www.fillster.com/images/backgrounds/798t.jpg');
   opacity: 0; 
 }
 
+.dis-block {
+  display: block;
+}
+
+.hundo {  
+  width: 100%;
+}
+
+.right {
+  text-align: right;
+}
+
 .general .entryillustration {
   max-width: 90%;
 }
 
 @media (max-width: 1900px) {
   .entryillustration {
-    background-image: url(https://media.discordapp.net/attachments/920634639826182174/1574304329165447198/mee.png?ex=6b0528a9&is=6b03d729&hm=75bd8eb15c5f1753cbe00753133b693d14fda5331f223194d8d81221280f3503&format=webp&quality=lossless&width=1280&height=1100);
+    background-image: url(assets/waving-hello.png);
   }
 }
 
@@ -67,13 +79,64 @@ background-image: url('https://www.fillster.com/images/backgrounds/798t.jpg');
   animation-iteration-count: 1;
 }
 
-h1{
-    color: #ff0000;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 6px 12px rgba(239, 252, 0, 0.481);
+@keyframes wipe {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%); }
+  to { clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%); }
 }
-p{
-    font-size: 18px;
-    line-height: 1.5;
+
+@keyframes wipe-top {
+  from { clip-path: polygon(0 0, 100% 0, 100% 10%, 0 10%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity:1; }
+}
+
+@keyframes rip-effect {
+  0% { opacity:100%; }
+  60% { opacity:100%; }
+  99% { opacity:0%; }
+  100% { 
+    z-index:0; 
+    display: none; 
+    opacity: 0%;
+  }
+}
+
+html.wrong {
+  background-color: black;
+}
+
+.wrong main {
+  display: flex;
+  flex-flow: column;
+  height: 97vh;
+}
+
+.wrong #middletext, .wrong #toptext {
+  animation-name: fade;
+  animation-iteration-count:1;
+  animation-fill-mode: backwards;
+
+.wrong img {
+  background-color: black;
+}
+
+.wrong #middletext, .wrong #toptext {
+  height: 12%;
+  object-fit: contain;
+}
+
+.wrong #toptext {
+  animation-duration: 20s;
+}
+
+.wrong #middletext, .wrong .arrows { 
+  animation-delay: 10s;
+  animation-duration: 10s; 
+}
+.wrong #deadend {
+  animation-duration: 40s;
 }
