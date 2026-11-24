@@ -115,9 +115,7 @@ background-image: url('assets/mainbg.jpg');
   }
 }
 
-html.wrong {
-  background-color: black;
-}
+html.wrong { background-color: black; }
 
 .wrong main {
   display: flex;
@@ -125,28 +123,69 @@ html.wrong {
   height: 97vh;
 }
 
-.wrong #middletext, .wrong #toptext {
-  animation-name: fade;
-  animation-iteration-count:1;
-  animation-fill-mode: backwards;
-
-.wrong img {
-  background-color: black;
+.wrong {
+  height:90%;
+  object-fit: contain;
+  width: 100%;
+  height: 90%;
+  animation-duration: 40s;
 }
 
-.wrong #middletext, .wrong #toptext {
+.wrong img { background-color: black; }
+
+.wrong #bottomtext, .wrong #toptext {
   height: 12%;
   object-fit: contain;
+  animation-name: fade;
+  animation-iteration-count: 1;
+  animation-fill-mode: backwards;
 }
 
-.wrong #toptext {
-  animation-duration: 20s;
-}
+.wrong #toptext { animation-duration: 20s; }
 
-.wrong #middletext, .wrong .arrows { 
+.wrong #bottomtext { 
   animation-delay: 10s;
   animation-duration: 10s; 
 }
-.wrong #deadend {
-  animation-duration: 40s;
+
+.animate-fade, .animate-wipe, img, video, audio, details { 
+  transition-timing-function: ease-out;
+  transition-duration:1.7s;
+}
+
+.animate-fade { opacity: 0; }
+img, .animate-wipe, video, audio { 
+  opacity: 1; 
+}
+
+.animate { opacity: 1; }
+
+h1, h2, h3, h4, h5 {
+  z-index:999;
+  position: relative;
+}
+
+h1, h2, h3, h4 { margin:2% 0; }
+h1 { font-size:clamp(33px, 6.3vw, 67px);}
+h2 { font-size:clamp(29px, 5.3vw, 52px);}
+h3 { font-size:clamp(24px, 4.3vw, 40px);}
+h4 { font-size:clamp(17px, 3.3vw, 29px);}
+
+h5 {
+  font-size:clamp(15px, 2.7vw, 18px);
+  line-height:clamp( 20px, 3.3vw, 25px);
+  margin:0.23vw;
+}
+
+p, a, li {
+  font-size:clamp(13px, 2.23vw, 16px);
+  line-height:clamp(17px, 3.12vw, 27px);
+}
+a { 
+  color: #4f5ae5;
+  font-weight:bold;
+}
+a:hover { 
+  color:crimson;
+  transition:0.7s; 
 }
