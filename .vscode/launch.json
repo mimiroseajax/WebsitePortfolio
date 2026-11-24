@@ -5,6 +5,20 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "name": "mousefx",
+            "request": "launch",
+            "mainClass": "mousefx",
+            "projectName": "WebsitePortfolio_9e2de777"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "App",
+            "projectName": "WebsitePortfolio_9e2de777"
+        },
+        {
             "type": "editor-browser",
             "request": "launch",
             "name": "Open index.html",

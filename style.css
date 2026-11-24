@@ -1,9 +1,19 @@
 html.general {
-background-image: url('assets/background-image.jpg');
+background-image: url('assets/mainbg.jpg');
   background-color: #7c0101;
   background-repeat: repeat;
   overflow-x:hidden;
   scroll-behavior: smooth;
+}
+
+#petal-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
 }
 
 .general summary {

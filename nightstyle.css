@@ -1,5 +1,5 @@
 html.nightgeneral {
-background-image: url('assets/background-image.jpg');
+background-image: url('assets/nightbg2.gif');
   background-color: #0f014f;
   background-repeat: repeat;
   overflow-x:hidden;
@@ -52,7 +52,7 @@ background-image: url('assets/background-image.jpg');
 
 @media (max-width: 1900px) {
   .nightentryillustration {
-    background-image: url(assets/waving-hello.png);
+    background-image: url(assets/wither-rose.png);
   }
 }
 
@@ -61,6 +61,16 @@ background-image: url('assets/background-image.jpg');
   max-height: 618px;
   background-size: contain;
   background-repeat: no-repeat;
+}
+
+.bottomdivider img {
+  display:block;
+  border-radius: 0 0 clamp(1px, 1vw, 18.56px) clamp(1px, 1vw, 18.56px);
+}
+
+.bottomdivider, .bottomdivider img {
+  width:82.23vw;
+  max-width:800px;
 }
 
 #effect, #effect2 {
