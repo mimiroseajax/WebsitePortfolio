@@ -303,44 +303,40 @@ details[open] {
   vertical-align: middle;
 }
 
-.artwork-gallery {
+.gallery {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
+  align-items: center;
+  gap: 20px;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   background-color: #faf0e6;
   border-radius: 12px;
-}
-
-.artwork-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  min-width: 100%;
+  padding: 20px;
   box-sizing: border-box;
-  height: 500px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  scroll-snap-align: start;
 }
 
-.artwork-slide img {
+.gallery img {
   display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
+  height: 400px;
+  width: auto;
+  max-width: none;
   object-fit: contain;
-  object-position: center;
+  flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
   .gallery img {
     height: 250px;
+  }
+  
+  .gallery {
+    gap: 12px;
+    padding: 12px;
   }
 }
 
