@@ -1,0 +1,50 @@
+html.wrong { background-color: black; }
+
+.wrong main {
+  display: flex;
+  flex-flow: column;
+  height: 97vh;
+}
+
+.wrong {
+  height:90%;
+  object-fit: contain;
+  width: 100%;
+  height: 90%;
+  animation-duration: 40s;
+}
+
+.wrong img { background-color: black; }
+
+.wrong #bottomtext, .wrong #toptext {
+  height: 12%;
+  object-fit: contain;
+  animation-name: fade;
+  animation-iteration-count: 1;
+  animation-fill-mode: backwards;
+}
+
+.wrong #toptext { animation-duration: 20s; }
+
+.wrong #bottomtext { 
+  animation-delay: 10s;
+  animation-duration: 10s; 
+}
+
+.animate-fade, .animate-wipe, img, video, audio, details { 
+  transition-timing-function: ease-out;
+  transition-duration:1.7s;
+}
+
+.animate-fade { opacity: 0; }
+img, .animate-wipe, video, audio { 
+  opacity: 1; 
+}
+
+.animate { opacity: 1; }
+.animate-wipe { display:inline-block; }
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity:1; }
+}

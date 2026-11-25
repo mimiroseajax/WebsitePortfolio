@@ -2,7 +2,7 @@ html.general {
 background-image: url('assets/mainbg.jpg');
   background-color: #7c0101;
   background-repeat: repeat;
-  overflow-x:hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -14,6 +14,76 @@ background-image: url('assets/mainbg.jpg');
   height: 100%;
   pointer-events: none;
   z-index: 9999;
+}
+
+#navibar {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  z-index: 10000;
+  background-color: #f9ffb4;
+  padding: 20px;
+  border-radius: 12px;
+  width: 180px;
+}
+
+#navibar #navbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+#navibar #navbar a {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+/*For mobile*/
+@media screen and (max-width: 768px) {
+  #navibar,
+  #navibar.sticky {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    background-color: #f9ffb4;
+    padding: 10px;
+    border-radius: 12px 12px 0 0;
+    z-index: 10000;
+  }
+
+  #navibar #navbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  #navibar #navbar a {
+    display: block;
+    flex-shrink: 0;
+    width: auto;
+    margin: 0;
+    font-size: 12px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  body {
+    padding-bottom: 80px;
+  }
 }
 
 .general summary {
@@ -38,12 +108,6 @@ background-image: url('assets/mainbg.jpg');
   padding-bottom:2.23vw;
 }
 
-.animate-uptop-fade, hr, details { 
-  transition-delay: 1s;
-  transition-duration:3s;
-  opacity: 0; 
-}
-
 .dis-block {
   display: block;
 }
@@ -56,22 +120,90 @@ background-image: url('assets/mainbg.jpg');
   text-align: right;
 }
 
-.general .entryillustration {
+.center {
+  text-align: center;
+}
+
+.general, .entryimage, .mainentryimage {
   max-width: 90%;
 }
 
 @media (max-width: 1900px) {
-  .entryillustration {
+  .mainentryimage {
     background-image: url(assets/waving-hello.png);
   }
 }
 
-.entryillustration {
+.mainentryimage, .entryimage {
   height: 63.57vw;
   max-height: 618px;
   background-size: contain;
   background-repeat: no-repeat;
 }
+
+.bottomborder {
+  height: clamp(1px, 2.23vw, 23px);
+  top: clamp(-380px, -38vw, -1px);
+  position: relative;
+  display: block;
+  z-index: 2;
+  margin: 0 auto;
+}
+
+.bottomborder, .bottomborder img {
+  width: 82.23vw;
+  max-width: 800px;
+}
+
+.bottomborder img {
+  display: block;
+  border-radius: 0 0 clamp(1px, 1vw, 18.56px) clamp(1px, 1vw, 18.56px);
+}
+
+hr {
+  border-radius: clamp(1px, 0.5vw, 7px);
+  margin: 0.5vw auto 0.5vw auto;
+}
+
+hr.rainbow {
+  background: url(assets/rainbow-border.gif);
+  max-height: 142px;
+}
+
+hr.rosedivider {
+  background: url(assets/rose-divider4.gif);
+  max-height: 144px;
+}
+
+hr.pinkroses {
+  background: url(assets/rose-divider3.gif);
+  max-height:34px;
+}
+
+hr, hr.rainbow, hr.pinkroses, hr.rosedivider {
+  min-height:16px;
+  height:3vw;
+  width:70%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+}
+
+hr.rosedivider, hr.rainbow, hr {
+  width: 100%;
+  max-width:unset;
+}
+
+hr, hr.rainbow {
+  background-size:100% 100%;
+  height: 1.5vw;
+  width:90%;
+}
+
+hr.rosedivider { background-repeat:repeat-x; }
+hr.rainbow { max-width:600px; }
+hr.pinkroses { min-height:23px; }
 
 #effect, #effect2 {
   width: 100vw;
@@ -115,42 +247,18 @@ background-image: url('assets/mainbg.jpg');
   }
 }
 
-html.wrong { background-color: black; }
-
-.wrong main {
-  display: flex;
-  flex-flow: column;
-  height: 97vh;
-}
-
-.wrong {
-  height:90%;
-  object-fit: contain;
-  width: 100%;
-  height: 90%;
-  animation-duration: 40s;
-}
-
-.wrong img { background-color: black; }
-
-.wrong #bottomtext, .wrong #toptext {
-  height: 12%;
-  object-fit: contain;
-  animation-name: fade;
-  animation-iteration-count: 1;
-  animation-fill-mode: backwards;
-}
-
-.wrong #toptext { animation-duration: 20s; }
-
-.wrong #bottomtext { 
-  animation-delay: 10s;
-  animation-duration: 10s; 
-}
-
 .animate-fade, .animate-wipe, img, video, audio, details { 
   transition-timing-function: ease-out;
-  transition-duration:1.7s;
+  transition-duration:1.7s; 
+}
+
+.animate-uptop-fade, hr, details { 
+  transition-delay: 1s;
+  transition-duration:3s;
+  animation: fade 5s ease-out 1s both;
+  animation-name: fade;
+  transition: 0.3s;
+  opacity: 0; 
 }
 
 .animate-fade { opacity: 0; }
@@ -159,6 +267,92 @@ img, .animate-wipe, video, audio {
 }
 
 .animate { opacity: 1; }
+
+.animate-wipe { display:inline-block; }
+
+details {
+  padding: 8px 8px 0;
+  z-index:1;
+}
+
+details[open] {
+  border-bottom: 1px solid #aaa;
+  padding: 8px;
+  max-height:50vh;
+  overflow-y:auto;
+  border-radius:1vw;
+  animation-name: wipe-top;
+  animation-duration: .5s;
+  animation-fill-mode: forwards;
+}
+
+.general .gallery {
+  width: 75%;
+  white-space: nowrap;
+  overflow-x: scroll;
+  margin:1vw auto;
+  background-color:linen;
+  border: clamp(1px, 5vw, 30px) solid linen;
+  border-top: none;
+  border-bottom: none;
+  border-radius: 9px;
+}
+.general .gallery img {
+  clip-path: unset;
+  margin: .5vw;
+  vertical-align: middle;
+}
+
+.artwork-gallery {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  background-color: #faf0e6;
+  border-radius: 12px;
+}
+
+.artwork-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+}
+
+.artwork-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 768px) {
+  .gallery img {
+    height: 250px;
+  }
+}
+
+.general img.wide { width:100%; }
+.general img.smaller { width:55%; }
+
+.general  img.half {
+  width:46%;
+  display:inline-block;
+  margin: 0 0.23vw;
+  vertical-align: middle;
+}
 
 h1, h2, h3, h4, h5 {
   z-index:999;
@@ -182,10 +376,10 @@ p, a, li {
   line-height:clamp(17px, 3.12vw, 27px);
 }
 a { 
-  color: #4f5ae5;
+  color: #ff0000;
   font-weight:bold;
 }
 a:hover { 
-  color:crimson;
+  color:rgb(146, 7, 35);
   transition:0.7s; 
 }
